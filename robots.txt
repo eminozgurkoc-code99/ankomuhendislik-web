@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ankomuhendislik.com/sitemap.xml
