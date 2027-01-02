@@ -1154,18 +1154,18 @@
 
         <div class="rdy-chk-sec">
           <h4>3) Ödeme Yöntemi Seçimi</h4>
-          <div class="rdy-pay-grid">
-            <div class="rdy-pay-opt active" data-pay="kart">
-              <strong>💳 Kredi Kartı / Online POS</strong>
-              <span>İkas / Netahsilat taksitli güvenli ödeme linki</span>
+          <div class="rdy-pay-grid" role="radiogroup" aria-label="Ödeme Yöntemi Seçimi">
+            <div class="rdy-pay-opt active" data-pay="kart" role="radio" tabindex="0" aria-checked="true">
+              <strong>💳 Kredi Kartı — Vade Farksız 4 Taksit</strong>
+              <span>Radyal E-POS / Kişiye özel 4 taksitli güvenli ödeme linki</span>
             </div>
-            <div class="rdy-pay-opt" data-pay="havale">
+            <div class="rdy-pay-opt" data-pay="havale" role="radio" tabindex="0" aria-checked="false">
               <strong>🏦 Havale / EFT (Peşin)</strong>
-              <span>Anko Mühendislik banka hesabına havale</span>
+              <span>Anko Mühendislik kurumsal hesabına faturalı havale</span>
             </div>
-            <div class="rdy-pay-opt" data-pay="whatsapp">
+            <div class="rdy-pay-opt" data-pay="whatsapp" role="radio" tabindex="0" aria-checked="false">
               <strong>📲 WhatsApp Onaylı Ödeme</strong>
-              <span>Canlı renk/ölçü teyidi sonrası ödeme linki</span>
+              <span>Canlı showroom renk &amp; aks teyidi sonrası ödeme linki</span>
             </div>
           </div>
           <div class="rdy-pay-detail" id="rdyPayDetail"></div>
@@ -1193,10 +1193,13 @@
         <h3 style="font-size:20px;color:var(--rdy-navy);margin-top:4px;">Sipariş Talebiniz Oluşturuldu!</h3>
         <p style="font-size:13px;color:var(--rdy-muted);margin-top:4px;">Aşağıdaki sipariş referans kodunuzla ödeme adımını hemen tamamlayabilirsiniz.</p>
         <div class="rdy-order-code" id="rdyOrderCode">ANK-2026-0000</div>
+        <div id="rdyOrderMailStatus" style="font-size:12px;font-weight:700;padding:8px 11px;border-radius:8px;margin-bottom:10px;background:#e7f6ed;color:#147a43;border:1px solid #b9e4c9;display:none;"></div>
         <div id="rdyOrderFinalNote" style="font-size:12.5px;color:var(--rdy-text);background:#faf9f6;border:1px solid var(--rdy-line);border-radius:10px;padding:12px;text-align:left;margin-bottom:14px;"></div>
         <div style="display:grid;gap:8px;">
-          <a id="rdyOrderIkasBtn" class="rdy-btn-cart" href="https://tahsilat.radyal.com/Payment/UnAuthenticatedPayment?notAut=True" target="_blank" rel="noopener" style="display:none;text-decoration:none;">💳 Radyal Online Kart Ödeme Sayfasına Git (Netahsilat)</a>
-          <a id="rdyOrderWaBtn" class="rdy-btn-wa" href="#" target="_blank" rel="noopener">📲 Siparişi WhatsApp'tan Gönder & Teyit Et</a>
+          <a id="rdyOrderWaBtn" class="rdy-btn-wa" href="#" target="_blank" rel="noopener">📲 Siparişi WhatsApp'tan Gönder &amp; Ödeme Linkini Al</a>
+          <a id="rdyOrderGmailBtn" class="rdy-btn-copy" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;">✉️ Siparişi Gmail ile Gönder (info@ankomuhendislik.com)</a>
+          <a id="rdyOrderIkasBtn" class="rdy-btn-cart" href="https://tahsilat.radyal.com/" target="_blank" rel="noopener" style="display:none;text-decoration:none;">💳 Radyal E-POS Tahsilat Portalını Aç (4 Taksit)</a>
+          <button type="button" id="rdyOrderCopyBtn" class="rdy-btn-copy">📋 Sipariş Özetini Kopyala</button>
           <button type="button" id="rdyOrderPrintBtn" class="rdy-btn-copy">🖨️ Sipariş Özeti Yazdır / PDF Kaydet</button>
           <button type="button" id="rdyOrderCloseBtn" class="rdy-btn-cancel" style="width:100%;">Yeni Ürün Eklemeye Dön</button>
         </div>
@@ -1237,7 +1240,8 @@ const CONFIG = {
   phoneDisplay: "0533 207 72 91",
   catalogPdfUrl: "Radyal%20Katalog-2026-small%20size.pdf",     // <-- İkas/CDN PDF linkinizi buraya yazabilirsiniz
   colorChartPdfUrl: "RADYAL%20RENK%20KARTELA%2010-2022.pdf",    // <-- İkas/CDN Renk Kartelası linkiniz
-  ikasCheckoutUrl: "https://tahsilat.radyal.com/Payment/UnAuthenticatedPayment?notAut=True",
+  ikasCheckoutUrl: "https://tahsilat.radyal.com/",
+  formEndpoint: "https://formsubmit.co/ajax/info@ankomuhendislik.com",
   ibanInfo: "Anko Mühendislik — Havale/EFT IBAN bilgisi sipariş onayında WhatsApp'tan paylaşılır.",
   cartDiscountRate: 0.12, // Sepette %12 indirim
   kdvRate: 0.20,
@@ -3614,14 +3618,22 @@ document.getElementById("rdyClearCartBtn").addEventListener("click", () => {
   state.cart = []; exitEditMode(); saveCart(); renderCart(); showToast("Sepet temizlendi.");
 });
 document.getElementById("rdyTopCartBtn").addEventListener("click", () => {
-  document.getElementById("rdyCartCard").scrollIntoView({ behavior: "smooth", block: "center" });
+  const card = document.getElementById("rdyCartCard");
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.style.boxShadow = "0 0 0 3px rgba(184,111,45,0.45)";
+  setTimeout(() => { card.style.boxShadow = ""; }, 1400);
+  if (state.cart.length === 0) {
+    showToast("Sepetiniz boş — Adım 3'ten 'Sepete Ekle' ile ürün ekleyebilirsiniz.");
+  } else {
+    showToast(`Sepetinizde ${state.cart.length} ürün var — aşağıdan siparişi onaylayabilirsiniz.`);
+  }
 });
 
 // Checkout Modal & Payment Logic
 const PAY_DETAILS = {
-  kart: `<strong>💳 Kredi Kartı / Radyal Online POS (Netahsilat):</strong> Siparişi onayladıktan sonra doğrudan resmi <strong>Radyal Online Tahsilat</strong> ekranına yönlendirilirsiniz (Ziraat, QNB Finansbank, Bonus ve World taksit seçenekleri). Ödeme ekranında açıklama kısmına <strong>Anko Mühendislik + Sipariş Kodunuzu</strong> yazmanız yeterlidir.`,
-  havale: `<strong>🏦 Havale / EFT:</strong> Sipariş referans kodunuzu açıklama kısmına yazarak ödemenizi tamamlayabilirsiniz.<br>${CONFIG.ibanInfo}`,
-  whatsapp: "<strong>📲 WhatsApp Canlı Onaylı Ödeme:</strong> Siparişiniz Anko Mühendislik WhatsApp hattına iletilir; mühendis ekibimizle ölçü/renk/bağlantı teyidi yapıldıktan sonra ödeme linki paylaşılır."
+  kart: `<strong>💳 Kredi Kartı — Vade Farksız 4 Taksit:</strong> Siparişi onayladığınızda <code>ANK-...</code> referans kodunuz oluşur ve <strong>info@ankomuhendislik.com</strong> adresimize iletilir. Mühendis ekibimiz ölçü ve tesisat aksınızı teyit ettikten sonra size özel 4 taksitli güvenli POS ödeme linkini (Radyal E-POS) WhatsApp ve e-postanızdan iletir.`,
+  havale: `<strong>🏦 Havale / EFT:</strong> Sipariş referans kodunuzu açıklama kısmına yazarak Anko Mühendislik kurumsal hesabına (VKN: <code>3100490335</code>) faturalı havale yapabilirsiniz.<br>${CONFIG.ibanInfo}`,
+  whatsapp: "<strong>📲 WhatsApp Canlı Onaylı Ödeme:</strong> Siparişiniz Anko Mühendislik WhatsApp hattına iletilir; showroomumuzdan canlı görüntülü renk/ölçü teyidi yapıldıktan sonra ödeme linki paylaşılır."
 };
 
 function renderPayDetail() {
@@ -3681,12 +3693,21 @@ document.getElementById("rdyGoContactBtn").addEventListener("click", () => {
   document.getElementById("custName").scrollIntoView({ behavior: "smooth", block: "center" });
   document.getElementById("custName").focus();
 });
-document.querySelectorAll(".rdy-pay-opt").forEach(opt => opt.addEventListener("click", () => {
-  document.querySelectorAll(".rdy-pay-opt").forEach(o => o.classList.remove("active"));
-  opt.classList.add("active");
+function selectPayOption(opt) {
+  document.querySelectorAll(".rdy-pay-opt").forEach(o => {
+    const active = o === opt;
+    o.classList.toggle("active", active);
+    o.setAttribute("aria-checked", active ? "true" : "false");
+  });
   state.payMethod = opt.dataset.pay;
   renderPayDetail();
-}));
+}
+document.querySelectorAll(".rdy-pay-opt").forEach(opt => {
+  opt.addEventListener("click", () => selectPayOption(opt));
+  opt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPayOption(opt); }
+  });
+});
 
 document.getElementById("rdyConfirmOrderBtn").addEventListener("click", () => {
   const errEl = document.getElementById("rdyChkErr");
@@ -3735,8 +3756,17 @@ ${lines}
   document.getElementById("rdyOrderCode").textContent = orderCode;
   document.getElementById("rdyOrderFinalNote").innerHTML =
     `<strong>Ödeme Yöntemi:</strong> ${payLabel}<br><strong>Ödenecek Tutar:</strong> ${fmtTL(t.grand)} (${state.cart.length} ürün — KDV ve Nakliye Dahil)<br><strong>Müşteri:</strong> ${ci.name} (${ci.phone})` +
-    (state.payMethod === "kart" ? `<br><span style="color:var(--rdy-copper-dark);font-weight:700;">💡 Netahsilat ödeme ekranında açıklama kısmına "${CONFIG.companyName} - ${orderCode}" yazınız.</span>` : "");
+    (state.payMethod === "kart" ? `<br><span style="color:var(--rdy-copper-dark);font-weight:700;">💡 Hızlı işlem için siparişi WhatsApp'tan gönderin; mühendis ekibimiz aks teyidi sonrası güncel 4 taksitli ödeme linkinizi anında paylaşır. (Radyal E-POS portalında açıklama: "ANKO MÜHENDİSLİK 3100490335 - ${orderCode}")</span>` : "");
   document.getElementById("rdyOrderWaBtn").href = `https://wa.me/${CONFIG.whatsappNumber.replace(/\D/g,"")}?text=${encodeURIComponent(orderMsg)}`;
+
+  const gmailBtn = document.getElementById("rdyOrderGmailBtn");
+  if (gmailBtn) {
+    gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.companyEmail)}&su=${encodeURIComponent("Yeni Sipariş Onayı: " + orderCode)}&body=${encodeURIComponent(orderMsg)}`;
+  }
+  const copyOrderBtn = document.getElementById("rdyOrderCopyBtn");
+  if (copyOrderBtn) {
+    copyOrderBtn.onclick = () => navigator.clipboard.writeText(orderMsg).then(() => showToast("Sipariş özeti panoya kopyalandı!"));
+  }
 
   const ikasBtn = document.getElementById("rdyOrderIkasBtn");
   if (CONFIG.ikasCheckoutUrl && state.payMethod === "kart") {
@@ -3744,6 +3774,41 @@ ${lines}
     ikasBtn.style.display = "flex";
   } else {
     ikasBtn.style.display = "none";
+  }
+
+  // Siparişi otomatik olarak info@ankomuhendislik.com adresine web formu üzerinden ilet
+  const mailStatusEl = document.getElementById("rdyOrderMailStatus");
+  if (mailStatusEl && CONFIG.formEndpoint) {
+    mailStatusEl.style.display = "block";
+    mailStatusEl.style.background = "#eef4fb";
+    mailStatusEl.style.color = "#142338";
+    mailStatusEl.style.border = "1px solid #c9d9ee";
+    mailStatusEl.textContent = "⏳ Sipariş özetiniz info@ankomuhendislik.com adresine iletiliyor...";
+    fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: `Yeni Sipariş Talebi — ${orderCode} (${ci.name})`,
+        _template: "table",
+        Siparis_Kodu: orderCode,
+        Musteri: `${ci.name} | ${ci.phone}${ci.email ? " | " + ci.email : ""}`,
+        Odeme_Yontemi: payLabel,
+        Genel_Toplam: fmtTL(t.grand),
+        Siparis_Detayi: orderMsg
+      })
+    }).then(r => {
+      if (r.ok) {
+        mailStatusEl.style.background = "#e7f6ed";
+        mailStatusEl.style.color = "#147a43";
+        mailStatusEl.style.border = "1px solid #b9e4c9";
+        mailStatusEl.textContent = "✅ Sipariş özetiniz info@ankomuhendislik.com adresimize otomatik iletildi! Hızlı teyit için WhatsApp butonunu da kullanabilirsiniz.";
+      } else { throw new Error("HTTP " + r.status); }
+    }).catch(() => {
+      mailStatusEl.style.background = "#fff5e3";
+      mailStatusEl.style.color = "#97581f";
+      mailStatusEl.style.border = "1px solid #f0d1a0";
+      mailStatusEl.textContent = "ℹ Sipariş kodunuz hazır! Lütfen aşağıdaki WhatsApp veya Gmail butonuyla bize iletin.";
+    });
   }
 
   document.getElementById("rdyCheckoutFormView").style.display = "none";
@@ -3782,7 +3847,10 @@ Teşekkürler.`;
 
   const mailSubj = `${CONFIG.companyName} — Radyal 2026 Katalog & Renk Kartelası PDF Talebi (${sz.code})`;
   const mailBody = pdfWaMsg;
-  document.getElementById("rdyPdfMailBtn").href = `mailto:${CONFIG.companyEmail}?subject=${encodeURIComponent(mailSubj)}&body=${encodeURIComponent(mailBody)}`;
+  const pdfMailBtn = document.getElementById("rdyPdfMailBtn");
+  pdfMailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.companyEmail)}&su=${encodeURIComponent(mailSubj)}&body=${encodeURIComponent(mailBody)}`;
+  pdfMailBtn.target = "_blank";
+  pdfMailBtn.rel = "noopener";
 
   const baseHref = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
   const fullCat = catUrl.startsWith("http") ? catUrl : (baseHref + catUrl);
@@ -3803,6 +3871,14 @@ document.getElementById("rdyOrderPrintBtn").addEventListener("click", () => wind
 
 // Init & Event wiring
 loadCart();
+const urlModelParam = new URLSearchParams(window.location.search).get("model");
+if (urlModelParam) {
+  const mIdx = SERIES.findIndex(x => x.id.toLowerCase() === urlModelParam.toLowerCase());
+  if (mIdx >= 0) {
+    state.seriesIdx = mIdx;
+    state.sizeIdx = 0;
+  }
+}
 renderEnvPickers();
 renderSeriesOptions();
 renderSizeOptions();

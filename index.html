@@ -54,6 +54,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#modeller">Koleksiyonlar</a></li>
         <li><a href="hesaplayici.html">3D Hesaplayıcı</a></li>
+        <li><a href="#satin-alma">Satın Alma</a></li>
         <li><a href="#muhendislik">Mühendislik Farkı</a></li>
         <li><a href="#renkler">27 Renk</a></li>
         <li><a href="#b2b">Mimar &amp; Proje (B2B)</a></li>
@@ -106,20 +107,20 @@
         <div class="hero-card-body">
           <div class="hero-card-title" id="heroMainTitle">Mesken Alüminyum Radyatör Serisi</div>
           <div class="hero-card-sub" id="heroMainSub">Yoğuşmalı kombi &amp; ısı pompası uyumlu • Hızlı ısınma • 27 RAL renk</div>
-          <div class="hero-thumbs">
-            <button class="hero-thumb active" type="button">
+          <div class="hero-thumbs" id="heroThumbs">
+            <button class="hero-thumb active" type="button" data-hero-idx="0">
               <img src="radyal_gorseller/MS.jpeg" alt="Mesken" />
               <span>Mesken</span>
             </button>
-            <button class="hero-thumb" type="button">
+            <button class="hero-thumb" type="button" data-hero-idx="1">
               <img src="radyal_gorseller/TWL.jpeg" alt="Tower Line" />
               <span>Tower Line</span>
             </button>
-            <button class="hero-thumb" type="button">
+            <button class="hero-thumb" type="button" data-hero-idx="2">
               <img src="radyal_gorseller/VTL.jpeg" alt="Violet Line" />
               <span>Violet Line</span>
             </button>
-            <button class="hero-thumb" type="button">
+            <button class="hero-thumb" type="button" data-hero-idx="3">
               <img src="radyal_gorseller/LILY.png" alt="Lily Elektrikli" />
               <span>Lily Elektrikli</span>
             </button>
@@ -220,7 +221,7 @@
           </ul>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
             <a href="hesaplayici.html" class="btn btn-primary">3D Hesaplayıcıyı Şimdi Başlat →</a>
-            <a href="https://tahsilat.radyal.com/Payment/UnAuthenticatedPayment?notAut=True" target="_blank" rel="noopener" class="btn btn-ghost-light">Radyal E-POS (4 Taksit)</a>
+            <a href="#satin-alma" class="btn btn-ghost-light">Satın Alma &amp; 4 Taksit Seçenekleri</a>
           </div>
         </div>
 
@@ -232,6 +233,42 @@
           <div class="calc-mini-row"><span>Renk / Yüzey</span><strong>RAL 7016 Antrasit İpek Pütürlü</strong></div>
           <div class="calc-mini-row"><span>Üretim &amp; Teslimat</span><strong>7–15+ İş Günü (Fabrika Sevki)</strong></div>
           <div class="calc-mini-row"><span>Ödeme Seçeneği</span><strong>Peşin Fiyatına 4 Taksit</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purchasing & Payment Options -->
+  <section class="section" id="satin-alma" style="padding-top: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">GÜVENLİ SİPARİŞ &amp; ÖDEME</div>
+          <h2 class="section-title">Satın Alma ve Ödeme Seçeneklerimiz</h2>
+          <p class="section-sub">
+            Her sipariş önce mühendislik ekibimizin ölçü ve bağlantı aksı onayından geçer; böylece özel üretimde hata riski sıfırlanır.
+          </p>
+        </div>
+      </div>
+
+      <div class="eng-grid eng-grid-3">
+        <div class="eng-card">
+          <span class="eng-num">SEÇENEK 1 • %12 SEPET İNDİRİMİ</span>
+          <h3>3D Hesaplayıcı ile Online Sepet &amp; Sipariş Kodu</h3>
+          <p style="margin-bottom:14px;">Odanızın m² değerine göre model, dilim, renk ve bağlantı tipini seçip sepete ekleyin. Anında <strong>%12 sepet indirimi</strong> ve <code>ANK-...</code> sipariş referans kodunuz oluşur; sipariş özetiniz otomatik olarak <strong>info@ankomuhendislik.com</strong> adresimize ve WhatsApp hattımıza iletilir.</p>
+          <a href="hesaplayici.html" class="btn btn-primary btn-sm">3D Hesapla &amp; Sepete Ekle →</a>
+        </div>
+        <div class="eng-card">
+          <span class="eng-num">SEÇENEK 2 • VADE FARKSIZ 4 TAKSİT</span>
+          <h3>Kredi Kartına 4 Taksit (Kişiye Özel POS Linki)</h3>
+          <p style="margin-bottom:14px;">Sipariş kodunuz ve tesisat bağlantınız teyit edildiğinde, kredi kartına <strong>peşin fiyatına 4 taksitli</strong> güvenli ödeme linkiniz (Radyal E-POS / Sanal POS) mühendis ekibimizce WhatsApp ve e-postanızdan anında paylaşılır.</p>
+          <a href="https://wa.me/905332077291?text=Merhaba%20Anko%20M%C3%BChendislik%2C%20vade%20farks%C4%B1z%204%20taksitli%20radyat%C3%B6r%20sipari%C5%9Fi%20ve%20g%C3%BCncel%20%C3%B6deme%20linki%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-navy btn-sm">4 Taksit Ödeme Bilgisi Al</a>
+        </div>
+        <div class="eng-card">
+          <span class="eng-num">SEÇENEK 3 • HAVALE / EFT &amp; SHOWROOM</span>
+          <h3>Havale/EFT &amp; Canlı Görüntülü Renk Teyidi</h3>
+          <p style="margin-bottom:14px;">Sipariş öncesinde showroomumuzdan gün ışığında canlı görüntülü renk numunesi inceleyebilir, Anko Mühendislik kurumsal hesabına (VKN: <code>3100490335</code>) faturalı Havale/EFT ile ödemenizi güvenle tamamlayabilirsiniz.</p>
+          <a href="https://wa.me/905332077291?text=Merhaba%20Anko%20M%C3%BChendislik%2C%20canl%C4%B1%20g%C3%B6r%C3%BCnt%C3%BCl%C3%BC%20renk%20teyidi%20ve%20Havale%2FEFT%20sipari%C5%9F%20s%C3%BCreci%20i%C3%A7in%20yaz%C4%B1yorum." target="_blank" rel="noopener" class="btn btn-wa btn-sm">WhatsApp Canlı Teyit</a>
         </div>
       </div>
     </div>
@@ -432,9 +469,15 @@
           <textarea id="b2bNote" rows="3" placeholder="Örn: 12 adet dikey antrasit radyatör ve 4 adet elektrikli havlupan için proje teklifi ve katalog istiyorum."></textarea>
         </div>
 
+        <div id="b2bStatus" style="display:none;margin:10px 0;padding:11px 13px;border-radius:10px;font-size:13px;font-weight:600;"></div>
+
         <div class="form-actions">
           <button type="button" id="b2bSendWa" class="btn btn-wa">WhatsApp ile Gönder</button>
-          <button type="button" id="b2bSendMail" class="btn btn-navy">E-Posta ile Gönder</button>
+          <button type="button" id="b2bSendMail" class="btn btn-navy">E-Posta Gönder (info@)</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <button type="button" id="b2bOpenGmail" class="btn btn-outline btn-sm" style="flex:1;">Gmail ile Aç</button>
+          <button type="button" id="b2bCopyText" class="btn btn-outline btn-sm" style="flex:1;">Metni Kopyala</button>
         </div>
       </div>
     </div>
@@ -516,10 +559,10 @@
         <div>
           <div class="footer-title">İletişim &amp; Showroom</div>
           <ul class="footer-links">
-            <li>Web: <a href="https://ankomuhendislik.com" style="color:#f3b56c;">ankomuhendislik.com</a></li>
+            <li>Web: <a href="index.html" style="color:#f3b56c;">ankomuhendislik.com</a></li>
             <li>E-posta: <a href="mailto:info@ankomuhendislik.com" style="color:#f3b56c;">info@ankomuhendislik.com</a></li>
             <li>WhatsApp / Tel: <a href="tel:+905332077291" style="color:#fff;font-weight:700;">0533 207 72 91</a></li>
-            <li>Showroom: Niğde Merkez (Tüm Türkiye'ye Fabrika Sevkiyatı)</li>
+            <li>Showroom: Niğde Merkez (VKN: 3100490335)</li>
           </ul>
         </div>
       </div>
@@ -552,8 +595,9 @@
         </div>
 
         <div class="modal-actions">
-          <a href="hesaplayici.html" class="btn btn-primary">3D Odada Gör &amp; Dilim Hesapla</a>
+          <a id="modalCalcBtn" href="hesaplayici.html" class="btn btn-primary">3D Odada Gör &amp; Sepete Ekle</a>
           <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp'tan Mühendise Sor</a>
+          <a id="modalGmailBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">E-Posta / Gmail ile Teklif İste (info@)</a>
         </div>
       </div>
     </div>

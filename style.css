@@ -633,6 +633,9 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
+.eng-grid.eng-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
 .eng-card {
   background: #fff;
   border: 1px solid var(--line);
@@ -935,7 +938,7 @@ a { color: inherit; text-decoration: none; }
     box-shadow: var(--shadow);
   }
   .mobile-toggle { display: inline-flex; }
-  .product-grid, .eng-grid, .color-grid, .process-grid, .footer-grid, .form-grid, .form-actions, .calc-feature-list, .modal-card {
+  .product-grid, .eng-grid, .eng-grid.eng-grid-3, .color-grid, .process-grid, .footer-grid, .form-grid, .form-actions, .calc-feature-list, .modal-card {
     grid-template-columns: 1fr;
   }
   .trust-grid { grid-template-columns: 1fr; }

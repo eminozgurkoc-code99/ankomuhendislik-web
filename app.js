@@ -1,9 +1,10 @@
 const SITE_CONFIG = {
   company: "Anko Mühendislik",
   email: "info@ankomuhendislik.com",
+  formEndpoint: "https://formsubmit.co/ajax/info@ankomuhendislik.com",
   whatsapp: "905332077291",
   phoneDisplay: "0533 207 72 91",
-  eposUrl: "https://tahsilat.radyal.com/Payment/UnAuthenticatedPayment?notAut=True",
+  eposUrl: "https://tahsilat.radyal.com/",
   // Google Ads Dönüşüm Takibi: Google Ads hesabınızdan aldığınız AW-... kodunu buraya yapıştırın
   googleAdsId: "",          // Örn: "AW-123456789"
   adsLabelWhatsapp: "",     // Örn: "AbCdEfGhIjKlMnOp"
@@ -36,6 +37,7 @@ function trackAdsConversion(label) {
 const PRODUCTS = [
   {
     sku: "RDY-TWL-180005-STD",
+    modelId: "TWL",
     series: "Tower Line",
     name: "Tower Line Dikey Alüminyum Radyatör",
     category: "dikey",
@@ -50,6 +52,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-TWE-175005-STD",
+    modelId: "TWE",
     series: "Tower Elite",
     name: "Tower Elite Dikey Alüminyum Radyatör",
     category: "dikey",
@@ -64,6 +67,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-LFTE-180005-STD",
+    modelId: "LFTE",
     series: "Loft Elite",
     name: "Loft Elite Dikey Alüminyum Radyatör",
     category: "dikey",
@@ -78,6 +82,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-YL-150010-STD",
+    modelId: "YL",
     series: "Yalı",
     name: "Yalı Dikey Alüminyum Radyatör",
     category: "dikey",
@@ -92,6 +97,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-YLA-1800",
+    modelId: "YLA",
     series: "Aynalı Yalı",
     name: "Aynalı Yalı 1800 Boy Aynalı Radyatör",
     category: "aynali",
@@ -106,6 +112,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-MS-600803-7016",
+    modelId: "MS",
     series: "Mesken",
     name: "Mesken 600 Antrasit İpek Pütürlü (RAL 7016)",
     category: "aynali",
@@ -120,6 +127,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-KNL-60012-STD",
+    modelId: "KNL",
     series: "Konak Line",
     name: "Konak Line Alüminyum Radyatör (12 Dilim)",
     category: "aynali",
@@ -134,6 +142,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-MSY-300150-STD",
+    modelId: "MSY",
     series: "Mesken Yatay",
     name: "Mesken Yatay Pencere Önü Radyatör",
     category: "yatay",
@@ -148,6 +157,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-LFTY-300",
+    modelId: "LFTY",
     series: "Loft Yatay",
     name: "Loft Yatay Alçak Profil Radyatör",
     category: "yatay",
@@ -162,6 +172,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-VTL-485100-STD",
+    modelId: "VTL",
     series: "Violet Line",
     name: "Violet Line Alüminyum Havlupan 50×100",
     category: "havlupan",
@@ -176,6 +187,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-VTE-485100-STD",
+    modelId: "VTE",
     series: "Violet Elite",
     name: "Violet Elite Alüminyum Havlupan 50×100",
     category: "havlupan",
@@ -190,6 +202,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-AK-485100-STD",
+    modelId: "AK",
     series: "Akasya",
     name: "Akasya Alüminyum Havlupan 50×100",
     category: "havlupan",
@@ -204,6 +217,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-TWP-185150-STD",
+    modelId: "TWP",
     series: "Tower Elips",
     name: "Tower Elips Dikey Dekoratif Havlupan",
     category: "havlupan",
@@ -218,6 +232,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-ELILY-S750-STD",
+    modelId: "LILYS",
     series: "Lily-S Elektrikli",
     name: "Lily-S 750 Kuru Tip Elektrikli Havlupan",
     category: "elektrikli",
@@ -232,6 +247,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-ELILY-1000-STD",
+    modelId: "LILY",
     series: "Lily Elektrikli",
     name: "Lily 50×100 Kuru Tip Elektrikli Havlupan",
     category: "elektrikli",
@@ -246,6 +262,7 @@ const PRODUCTS = [
   },
   {
     sku: "RDY-RUBY-1075-STD",
+    modelId: "RUBY",
     series: "Ruby Elektrikli",
     name: "Ruby TW 1075 Paslanmaz Elektrikli Havlupan",
     category: "elektrikli",
@@ -262,6 +279,10 @@ const PRODUCTS = [
 
 function buildWaLink(text) {
   return `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+function buildGmailLink(subject, body) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_CONFIG.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // Hero Quick Switcher
@@ -297,25 +318,28 @@ const HERO_ITEMS = [
 ];
 
 function initHeroSwitcher() {
-  const thumbs = document.querySelectorAll(".hero-thumb");
+  const wrap = document.getElementById("heroThumbs");
   const img = document.getElementById("heroMainImg");
   const badge = document.getElementById("heroMainBadge");
   const price = document.getElementById("heroMainPrice");
   const title = document.getElementById("heroMainTitle");
   const sub = document.getElementById("heroMainSub");
+  if (!wrap) return;
 
-  thumbs.forEach((btn, idx) => {
-    btn.addEventListener("click", () => {
-      thumbs.forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      const item = HERO_ITEMS[idx];
-      img.src = item.img;
-      img.alt = item.title;
-      badge.textContent = item.badge;
-      price.textContent = item.price;
-      title.textContent = item.title;
-      sub.textContent = item.sub;
-    });
+  wrap.addEventListener("click", (e) => {
+    const btn = e.target.closest(".hero-thumb");
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.heroIdx, 10);
+    const item = HERO_ITEMS[idx];
+    if (!item) return;
+    wrap.querySelectorAll(".hero-thumb").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    img.src = item.img;
+    img.alt = item.title;
+    badge.textContent = item.badge;
+    price.textContent = item.price;
+    title.textContent = item.title;
+    sub.textContent = item.sub;
   });
 }
 
@@ -363,7 +387,7 @@ function renderProducts() {
             <div class="product-price-note">${p.note}</div>
           </div>
           <div class="product-actions">
-            <a href="hesaplayici.html" class="btn btn-navy btn-sm">3D Hesapla</a>
+            <a href="hesaplayici.html?model=${encodeURIComponent(p.modelId)}" class="btn btn-navy btn-sm">3D Hesapla &amp; Al</a>
             <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">WhatsApp Teklif</a>
           </div>
         </div>
@@ -384,7 +408,13 @@ function openProductModal(sku) {
   document.getElementById("modalSize").textContent = p.size;
   document.getElementById("modalWatt").textContent = p.watt;
   document.getElementById("modalPrice").textContent = `${p.price} (${p.note})`;
+  const calcBtn = document.getElementById("modalCalcBtn");
+  if (calcBtn) calcBtn.href = `hesaplayici.html?model=${encodeURIComponent(p.modelId)}`;
   document.getElementById("modalWaBtn").href = buildWaLink(waMsg);
+  const gmailBtn = document.getElementById("modalGmailBtn");
+  if (gmailBtn) {
+    gmailBtn.href = buildGmailLink(`Teklif Talebi: ${p.name} (${p.sku})`, waMsg);
+  }
   document.getElementById("productModal").classList.add("open");
 }
 
@@ -467,20 +497,88 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // B2B Buttons
+  // B2B Buttons (WhatsApp + Direct Web Email + Gmail + Copy)
   const b2bWaBtn = document.getElementById("b2bSendWa");
   const b2bMailBtn = document.getElementById("b2bSendMail");
+  const b2bGmailBtn = document.getElementById("b2bOpenGmail");
+  const b2bCopyBtn = document.getElementById("b2bCopyText");
+  const b2bStatus = document.getElementById("b2bStatus");
+
+  function showB2BStatus(msg, ok) {
+    if (!b2bStatus) return;
+    b2bStatus.style.display = "block";
+    b2bStatus.style.background = ok ? "#e7f6ed" : "#fff5e3";
+    b2bStatus.style.color = ok ? "#147a43" : "#97581f";
+    b2bStatus.style.border = ok ? "1px solid #b9e4c9" : "1px solid #f0d1a0";
+    b2bStatus.textContent = msg;
+  }
+
+  function validateB2B() {
+    const name = document.getElementById("b2bName").value.trim();
+    const phone = document.getElementById("b2bPhone").value.trim();
+    if (!name || !phone) {
+      showB2BStatus("⚠ Lütfen en azından Ad Soyad ve Telefon alanlarını doldurun.", false);
+      return false;
+    }
+    return true;
+  }
+
   if (b2bWaBtn) {
     b2bWaBtn.addEventListener("click", () => {
+      if (!validateB2B()) return;
       trackAdsConversion(SITE_CONFIG.adsLabelB2B);
+      showB2BStatus("✓ WhatsApp teklif mesajınız hazırlandı, yönlendiriliyorsunuz...", true);
       window.open(buildWaLink(getB2BText()), "_blank", "noopener");
     });
   }
   if (b2bMailBtn) {
-    b2bMailBtn.addEventListener("click", () => {
+    b2bMailBtn.addEventListener("click", async () => {
+      if (!validateB2B()) return;
       trackAdsConversion(SITE_CONFIG.adsLabelB2B);
-      const subject = "B2B Proje / Katalog ve İskonto Talebi — ankomuhendislik.com";
-      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(getB2BText())}`;
+      const subject = "B2B Proje / Katalog ve İskonto Talebi — Anko Mühendislik";
+      const bodyText = getB2BText();
+      b2bMailBtn.disabled = true;
+      b2bMailBtn.textContent = "Gönderiliyor...";
+      try {
+        const res = await fetch(SITE_CONFIG.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: "table",
+            Ad_Soyad: document.getElementById("b2bName").value.trim(),
+            Firma: document.getElementById("b2bCompany").value.trim() || "-",
+            Faaliyet_Alani: document.getElementById("b2bRole").value,
+            Sehir: document.getElementById("b2bCity").value.trim() || "-",
+            Telefon: document.getElementById("b2bPhone").value.trim(),
+            Proje_Notu: document.getElementById("b2bNote").value.trim() || "2026 Katalog ve B2B proje iskontosu talebi."
+          })
+        });
+        if (res.ok) {
+          showB2BStatus("✓ Talebiniz info@ankomuhendislik.com adresimize iletildi! En kısa sürede dönüş yapacağız.", true);
+        } else {
+          throw new Error("HTTP " + res.status);
+        }
+      } catch (err) {
+        showB2BStatus("ℹ Otomatik form servisi yanıt vermedi — aşağıdaki 'Gmail ile Aç' veya 'WhatsApp ile Gönder' butonunu kullanabilirsiniz.", false);
+        window.open(buildGmailLink(subject, bodyText), "_blank", "noopener");
+      } finally {
+        b2bMailBtn.disabled = false;
+        b2bMailBtn.textContent = "E-Posta Gönder (info@)";
+      }
+    });
+  }
+  if (b2bGmailBtn) {
+    b2bGmailBtn.addEventListener("click", () => {
+      const subject = "B2B Proje / Katalog ve İskonto Talebi — Anko Mühendislik";
+      window.open(buildGmailLink(subject, getB2BText()), "_blank", "noopener");
+    });
+  }
+  if (b2bCopyBtn) {
+    b2bCopyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(getB2BText())
+        .then(() => showB2BStatus("✓ Proje talep metni panoya kopyalandı — info@ankomuhendislik.com adresine yapıştırabilirsiniz.", true))
+        .catch(() => showB2BStatus("⚠ Kopyalama izni verilemedi, metni seçip kopyalayabilirsiniz.", false));
     });
   }
 });
