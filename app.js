@@ -570,6 +570,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (b2bGmailBtn) {
     b2bGmailBtn.addEventListener("click", () => {
+      if (!validateB2B()) return;
       const subject = "B2B Proje / Katalog ve İskonto Talebi — Anko Mühendislik";
       window.open(buildGmailLink(subject, getB2BText()), "_blank", "noopener");
     });
